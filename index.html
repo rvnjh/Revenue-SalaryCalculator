@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>COMRiSE Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #2ec4c4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            padding: 24px;
+        }
+
+        .card {
+            background: #e8faf7;
+            border-radius: 28px;
+            padding: 28px 32px 32px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.13);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 16px;
+        }
+
+        .logo-img {
+            height: 18px;
+            width: auto;
+            display: block;
+        }
+
+        .logo-text {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            color: #1a5f6e;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(20px, 4vw, 26px);
+            font-weight: 700;
+            color: #1a3d4f;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .input-group label {
+            font-size: 11px;
+            font-weight: 500;
+            color: #3a5a68;
+        }
+
+        .input-group input {
+            width: 100%;
+            height: 40px;
+            background: #c8d8d8;
+            border: none;
+            border-radius: 9px;
+            font-size: 13px;
+            font-family: 'Poppins', sans-serif;
+            padding: 0 10px;
+            color: #1a3d4f;
+            outline: none;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+
+        .input-group input:focus {
+            background: #b4caca;
+            box-shadow: 0 0 0 2px #1a7a8a55;
+        }
+
+        .input-group input::-webkit-outer-spin-button,
+        .input-group input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .input-group input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        .divider {
+            height: 1px;
+            background: #b0cece;
+            margin: 16px 0;
+        }
+
+        .results {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 0 2px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-row .r-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #2a4f60;
+        }
+
+        .result-row .r-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a3d4f;
+            min-width: 110px;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .result-row .r-value.empty {
+            color: #a8c8c4;
+            font-weight: 400;
+        }
+
+        .bottom-row {
+            margin-top: 16px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .pill-switcher {
+            display: flex;
+            background: #c8e8e4;
+            border-radius: 50px;
+            padding: 3px;
+            position: relative;
+        }
+
+        .pill-btn {
+            padding: 5px 14px;
+            border: none;
+            background: transparent;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: #4a8a98;
+            cursor: pointer;
+            transition: color 0.25s;
+            position: relative;
+            z-index: 1;
+            white-space: nowrap;
+        }
+
+        .pill-btn.active {
+            color: #1a3d4f;
+        }
+
+        .pill-indicator {
+            position: absolute;
+            top: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+            transition: left 0.3s cubic-bezier(.4, 0, .2, 1), width 0.3s cubic-bezier(.4, 0, .2, 1);
+            z-index: 0;
+        }
+
+        @media (max-width: 500px) {
+            .card {
+                padding: 20px 16px 24px;
+            }
+
+            .input-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="logo">
+            <img class="logo-img" src="New-Comrise-Logo-removebg-preview.png" alt="COMRiSE" />
+        </div>
+
+        <h1 id="title">Revenue Calculator</h1>
+
+        <div class="input-row">
+            <div class="input-group">
+                <label id="lbl-br">Revenue</label>
+                <input type="number" id="inp-br" placeholder="0.00" oninput="calculate()" />
+            </div>
+            <div class="input-group" id="grp-salary">
+                <label>Salary</label>
+                <input type="number" id="inp-salary" placeholder="0.00" oninput="calculate()" />
+            </div>
+            <div class="input-group" id="grp-gppct" style="display:none">
+                <label>GP %</label>
+                <input type="number" id="inp-gppct" placeholder="e.g. 40" oninput="calculate()" />
+            </div>
+            <div class="input-group">
+                <label>Burden %</label>
+                <input type="number" id="inp-burden" placeholder="e.g. 0.25" oninput="calculate()" />
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="results">
+            <div class="result-row">
+                <span class="r-label">Burden</span>
+                <span class="r-value empty" id="res-burden">—</span>
+            </div>
+            <div class="result-row">
+                <span class="r-label">Burden + Salary</span>
+                <span class="r-value empty" id="res-burdenSalary">—</span>
+            </div>
+            <div class="result-row">
+                <span class="r-label">GP</span>
+                <span class="r-value empty" id="res-gp">—</span>
+            </div>
+            <div class="result-row" id="row-gppct">
+                <span class="r-label">GP %</span>
+                <span class="r-value empty" id="res-gppct">—</span>
+            </div>
+            <div class="result-row" id="row-salary" style="display:none">
+                <span class="r-label">Salary</span>
+                <span class="r-value empty" id="res-salary">—</span>
+            </div>
+        </div>
+
+        <div class="bottom-row">
+            <div class="pill-switcher" id="switcher">
+                <div class="pill-indicator" id="pill-indicator"></div>
+                <button class="pill-btn active" id="btn-rev" onclick="switchMode('revenue')">Revenue</button>
+                <button class="pill-btn" id="btn-sal" onclick="switchMode('salary')">Salary</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let mode = 'revenue';
+
+        function updatePill() {
+            const activeBtn = mode === 'revenue' ? document.getElementById('btn-rev') : document.getElementById('btn-sal');
+            const indicator = document.getElementById('pill-indicator');
+            indicator.style.left = activeBtn.offsetLeft + 'px';
+            indicator.style.width = activeBtn.offsetWidth + 'px';
+        }
+
+        function switchMode(m) {
+            mode = m;
+            document.getElementById('btn-rev').className = 'pill-btn' + (m === 'revenue' ? ' active' : '');
+            document.getElementById('btn-sal').className = 'pill-btn' + (m === 'salary' ? ' active' : '');
+            document.getElementById('title').textContent = m === 'revenue' ? 'Revenue Calculator' : 'Salary Calculator';
+            document.getElementById('lbl-br').textContent = m === 'revenue' ? 'BR' : 'Revenue';
+            document.getElementById('grp-salary').style.display = m === 'revenue' ? '' : 'none';
+            document.getElementById('grp-gppct').style.display = m === 'salary' ? '' : 'none';
+            document.getElementById('row-gppct').style.display = m === 'revenue' ? '' : 'none';
+            document.getElementById('row-salary').style.display = m === 'salary' ? '' : 'none';
+
+            // Clear all inputs
+            ['inp-br', 'inp-salary', 'inp-gppct', 'inp-burden'].forEach(id => document.getElementById(id).value = '');
+
+            resetResults();
+            updatePill();
+        }
+
+        function resetResults() {
+            ['res-burden', 'res-burdenSalary', 'res-gp', 'res-gppct', 'res-salary'].forEach(id => {
+                const el = document.getElementById(id);
+                el.textContent = '—';
+                el.classList.add('empty');
+            });
+        }
+
+        function fmt(v) {
+            return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function setVal(id, text) {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            el.classList.remove('empty');
+        }
+
+        function calculate() {
+            if (mode === 'revenue') {
+                const br = parseFloat(document.getElementById('inp-br').value) || 0;
+                const salary = parseFloat(document.getElementById('inp-salary').value) || 0;
+                const burdenPct = parseFloat(document.getElementById('inp-burden').value) || 0;
+                if (!br && !salary && !burdenPct) return resetResults();
+                const burden = salary * burdenPct;
+                const burdenSalary = salary + burden;
+                const gp = br - burdenSalary;
+                const gpPct = br !== 0 ? (gp / br) * 100 : 0;
+                setVal('res-burden', fmt(burden));
+                setVal('res-burdenSalary', fmt(burdenSalary));
+                setVal('res-gp', fmt(gp));
+                setVal('res-gppct', gpPct.toFixed(2) + '%');
+            } else {
+                const revenue = parseFloat(document.getElementById('inp-br').value) || 0;
+                const gpPct = parseFloat(document.getElementById('inp-gppct').value) / 100 || 0;
+                const burdenPct = parseFloat(document.getElementById('inp-burden').value) || 0;
+                if (!revenue && !gpPct && !burdenPct) return resetResults();
+                const gp = revenue * gpPct;
+                const burdenSalary = revenue - gp;
+                const salary = burdenSalary / 1.25;
+                const burden = salary * burdenPct;
+                setVal('res-gp', fmt(gp));
+                setVal('res-burdenSalary', fmt(burdenSalary));
+                setVal('res-salary', fmt(salary));
+                setVal('res-burden', fmt(burden));
+            }
+        }
+
+        window.addEventListener('load', () => updatePill());
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,191 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #2ec4c4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    padding: 24px;
+}
+
+.card {
+    background: #e8faf7;
+    border-radius: 28px;
+    padding: 28px 32px 32px;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.13);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 16px;
+}
+
+.logo-text {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    color: #1a5f6e;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(20px, 4vw, 26px);
+    font-weight: 700;
+    color: #1a3d4f;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.input-group label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #3a5a68;
+}
+
+.input-group input {
+    width: 100%;
+    height: 40px;
+    background: #c8d8d8;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    padding: 0 10px;
+    color: #1a3d4f;
+    outline: none;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus {
+    background: #b4caca;
+    box-shadow: 0 0 0 2px #1a7a8a55;
+}
+
+.input-group input::-webkit-outer-spin-button,
+.input-group input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.input-group input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.divider {
+    height: 1px;
+    background: #b0cece;
+    margin: 16px 0;
+}
+
+.results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 2px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.result-row .r-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #2a4f60;
+}
+
+.result-row .r-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a3d4f;
+    min-width: 110px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.result-row .r-value.empty {
+    color: #a8c8c4;
+    font-weight: 400;
+}
+
+.bottom-row {
+    margin-top: 16px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.pill-switcher {
+    display: flex;
+    background: #c8e8e4;
+    border-radius: 50px;
+    padding: 3px;
+    position: relative;
+}
+
+.pill-btn {
+    padding: 5px 14px;
+    border: none;
+    background: transparent;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: #4a8a98;
+    cursor: pointer;
+    transition: color 0.25s;
+    position: relative;
+    z-index: 1;
+    white-space: nowrap;
+}
+
+.pill-btn.active {
+    color: #1a3d4f;
+}
+
+.pill-indicator {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    background: white;
+    border-radius: 50px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    transition: left 0.3s cubic-bezier(.4, 0, .2, 1), width 0.3s cubic-bezier(.4, 0, .2, 1);
+    z-index: 0;
+}
+
+@media (max-width: 500px) {
+    .card {
+        padding: 20px 16px 24px;
+    }
+
+    .input-row {
+        flex-direction: column;
+    }
+}
